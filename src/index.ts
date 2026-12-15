@@ -6,6 +6,7 @@ import userRouter from './routes/user.route';
 import ratingRouter from './routes/rating.route';
 import leagueTableRouter from './routes/table.route';
 import foroRouter from './routes/foro.route';
+import userStatsRouter from './routes/userStats.route'
 
 const app = express()
 
@@ -23,7 +24,7 @@ app.use("/user", userRouter);
 app.use("/ratings", ratingRouter);
 app.use("/league-table",leagueTableRouter);
 app.use("/foro", foroRouter);
-
+app.use("/user-stats",userStatsRouter)
 //app.use("/table", matchRowRouter);
 
 const server = app.listen(3000, () =>

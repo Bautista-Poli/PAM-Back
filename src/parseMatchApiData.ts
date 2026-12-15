@@ -70,7 +70,6 @@ export async function updateMatches(leagueData: leagueUrlAndName, prisma: Prisma
     // 3. Filtrar duplicados en memoria antes de ir a DB
     const seenMatches = new Set<string>();
     const uniqueMatches = matches.filter(match => {
-        //const matchIdentifier = `${match.home_team}-${match.away_team}-${match.match_date.getTime()}`;
         if (seenMatches.has(match.espn_id)) return false;
         seenMatches.add(match.espn_id);
         return true;
